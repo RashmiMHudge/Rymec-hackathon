@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Actions</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fce7d8;
+      color: #212121;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .mode-buttons button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      background: linear-gradient(135deg,#ff6b00,#e55c00);
+      color: white;
+      box-shadow: 0 6px 20px rgba(255,107,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .mode-buttons button:hover {
+      background: linear-gradient(135deg,#e55c00,#cc5200);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,107,0,0.4);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .action-card {
+      background: #fff;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      flex: 1 1 250px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .action-card strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .action-card p {
+      font-size: 0.95rem;
+      color: #616161;
+    }
+
+    #output {
+      margin-top: 2rem;
+      padding: 1.2rem;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      min-height: 50px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>LifeStyle AI</h2>
+  <div class="mode-buttons">
+    <button onclick="showActions('general')">General</button>
+    <button onclick="redirectTo('pro.html')">Personalized</button>
+  </div>
+
+  <div id="actions" class="actions"></div>
+  <div id="output">Select a quick action above</div>
+
+  <script>
+    const quickActions = {
+      general: [
+        { message: 'What is a healthy diet?', text: 'Healthy Diet' },
+        { message: 'Tips for better sleep', text: 'Better Sleep' },
+        { message: 'How to manage stress?', text: 'Stress Management' }
+      ],
+    };
+
+    function showActions(mode) {
+      const container = document.getElementById("actions");
+      container.innerHTML = "";
+
+      quickActions[mode].forEach(action => {
+        const card = document.createElement("div");
+        card.className = "action-card";
+        card.innerHTML = `<strong>${action.text}</strong><p>${action.message}</p>`;
+        card.onclick = () => handleAction(action.message);
+        container.appendChild(card);
+      });
+    }
+
+    function redirectTo(page) {
+      window.location.href = page;
+    }
+
+    function handleAction(message) {
+      document.getElementById("output").textContent = "You selected: " + message;
+    }
+  </script>
+</body>
+</html>
